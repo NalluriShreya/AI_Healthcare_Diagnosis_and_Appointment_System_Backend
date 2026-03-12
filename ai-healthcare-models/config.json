@@ -1,0 +1,25 @@
+{
+  "body_parts": [
+    "XR_ELBOW",
+    "XR_FINGER",
+    "XR_FOREARM",
+    "XR_HAND",
+    "XR_HUMERUS",
+    "XR_SHOULDER",
+    "XR_WRIST"
+  ],
+  "part_to_idx": {
+    "XR_ELBOW": 0,
+    "XR_FINGER": 1,
+    "XR_FOREARM": 2,
+    "XR_HAND": 3,
+    "XR_HUMERUS": 4,
+    "XR_SHOULDER": 5,
+    "XR_WRIST": 6
+  },
+  "img_size": 320,
+  "best_kappa": 0.6506831087119123,
+  "kappa_tta": 0.06621324129851158,
+  "auc_tta": 0.5758426176402769,
+  "acc_tta": 0.5187656380316931
+}
