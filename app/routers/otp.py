@@ -91,7 +91,7 @@ async def verify_otp(otp_verify: OTPVerify):
 async def forgot_password(payload: ForgotPasswordRequest, request: Request):
     db = get_db()
     check_rate_limit(f"forgot:{payload.email}")
-
+ 
     if payload.role == "patient":
         collection = db.patients
     elif payload.role == "doctor":
@@ -111,7 +111,8 @@ async def forgot_password(payload: ForgotPasswordRequest, request: Request):
     if payload.role == "admin" and not user.get("is_active", True):
         return {"message": GENERIC_MSG}
 
-    await db.password_reset_otps.update_many(
+    # finds all previous OTPs for that user that are still unused and marks them as used
+    await db.password_reset_otps.update_many( 
         {"user_id": str(user["_id"]), "role": payload.role, "is_used": False},
         {"$set": {"is_used": True, "invalidated": True}}
     )

@@ -23,7 +23,7 @@ async def connect_db():
     await db.doctors.create_index("doctor_id", unique=True)
     await db.admins.create_index("email", unique=True)
 
-    await db.otps.create_index("expires_at", expireAfterSeconds=0)
+    # await db.otps.create_index("expires_at", expireAfterSeconds=0)
 
     await db.password_reset_otps.create_index("expires_at", expireAfterSeconds=0)
     await db.password_reset_otps.create_index([("email", 1), ("role", 1)])
@@ -35,9 +35,6 @@ async def connect_db():
     await db.appointments.create_index([("patient_id", 1), ("date", -1)])
     await db.appointments.create_index("status")
     await db.appointments.create_index([("date", 1), ("status", 1)])
-
-    # await db.doctor_leaves.create_index([("doctor_id", 1), ("end_date", 1), ("start_date", 1)])
-    # await db.doctor_leaves.create_index("approval_status")
 
     await db.doctors.create_index("status")
     await db.doctors.create_index("department")
